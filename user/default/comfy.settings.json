@@ -1,0 +1,26 @@
+{
+    "Comfy-Desktop.AutoUpdate": true,
+    "Comfy-Desktop.SendStatistics": true,
+    "Comfy.ColorPalette": "dark",
+    "Comfy.UseNewMenu": "Top",
+    "Comfy.Workflow.WorkflowTabsPosition": "Topbar",
+    "Comfy.Workflow.ShowMissingModelsWarning": true,
+    "Comfy.Server.LaunchArgs": {
+        "highvram": ""
+    },
+    "Comfy-Desktop.UV.PythonInstallMirror": "https://github.com/astral-sh/python-build-standalone/releases/download",
+    "Comfy-Desktop.UV.PypiInstallMirror": "https://pypi.org/simple/",
+    "Comfy-Desktop.UV.TorchInstallMirror": "https://download.pytorch.org/whl/cu129",
+    "Comfy.InstalledVersion": "1.26.15",
+    "Comfy.TutorialCompleted": true,
+    "Comfy.Release.Version": "0.3.67",
+    "Comfy.Release.Status": "what's new seen",
+    "Comfy.Release.Timestamp": 1761755961977,
+    "Comfy.LinkRenderMode": 2,
+    "Comfy.DevMode": false,
+    "Comfy-Desktop.WindowStyle": "default",
+    "Comfy.Server.ServerConfigValues": {
+        "vram-management": "highvram"
+    },
+    "Comfy.Minimap.Visible": false
+}

@@ -1,0 +1,154 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [420, 300],
+      "size": [315, 98],
+      "widgets_values": ["realisticVisionV60B1_v51HyperVAE.safetensors"],
+      "outputs": [
+        { "name": "MODEL", "type": "MODEL", "links": [1] },
+        { "name": "CLIP", "type": "CLIP", "links": [2] },
+        { "name": "VAE", "type": "VAE", "links": [3] }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "IPAdapterUnifiedLoaderFaceID",
+      "pos": [820, 300],
+      "size": [315, 126],
+      "widgets_values": ["FACEID PLUS V2", 0.6, "CPU"],
+      "inputs": [{ "name": "model", "type": "MODEL", "link": 1 }],
+      "outputs": [
+        { "name": "MODEL", "type": "MODEL", "links": [4] },
+        { "name": "ipadapter", "type": "IPADAPTER", "links": [5] }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [820, 460],
+      "size": [315, 280],
+      "widgets_values": ["maya_face_ref.png", "image"],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [6] }]
+    },
+    {
+      "id": 4,
+      "type": "IPAdapterFaceID",
+      "pos": [1220, 380],
+      "size": [315, 322],
+      "inputs": [
+        { "name": "model", "type": "MODEL", "link": 4 },
+        { "name": "ipadapter", "type": "IPADAPTER", "link": 5 },
+        { "name": "image", "type": "IMAGE", "link": 6 }
+      ],
+      "widgets_values": [0.85, 1.8, "linear", "concat", 0, 1, "V only"],
+      "outputs": [{ "name": "MODEL", "type": "MODEL", "links": [7] }]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [1220, 780],
+      "size": [400, 150],
+      "inputs": [{ "name": "clip", "type": "CLIP", "link": 2 }],
+      "widgets_values": ["portrait of a beautiful Latina woman, clean background, natural light, realistic, ultra-detailed skin"]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [1220, 980],
+      "size": [400, 150],
+      "inputs": [{ "name": "clip", "type": "CLIP", "link": 2 }],
+      "widgets_values": ["lowres, blurry, distorted, cartoon, noisy, unrealistic, jpeg artifacts, overexposed"]
+    },
+    {
+      "id": 7,
+      "type": "EmptyLatentImage",
+      "pos": [1220, 1180],
+      "size": [315, 106],
+      "widgets_values": [512, 512, 1],
+      "outputs": [{ "name": "LATENT", "type": "LATENT", "links": [8] }]
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [1650, 780],
+      "size": [315, 262],
+      "inputs": [
+        { "name": "model", "type": "MODEL", "link": 7 },
+        { "name": "positive", "type": "CONDITIONING", "link": 9 },
+        { "name": "negative", "type": "CONDITIONING", "link": 10 },
+        { "name": "latent_image", "type": "LATENT", "link": 8 }
+      ],
+      "widgets_values": [0, "fixed", 40, 6.5, "ddpm", "karras", 0.95],
+      "outputs": [{ "name": "LATENT", "type": "LATENT", "links": [11] }]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [2000, 820],
+      "size": [150, 60],
+      "inputs": [
+        { "name": "samples", "type": "LATENT", "link": 11 },
+        { "name": "vae", "type": "VAE", "link": 3 }
+      ],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [12] }]
+    },
+    {
+      "id": 10,
+      "type": "DetailerForEachPipe",
+      "pos": [2200, 780],
+      "size": [400, 640],
+      "inputs": [{ "name": "image", "type": "IMAGE", "link": 12 }],
+      "widgets_values": [512, true, 1024, 0, "randomize", 25, 8, "ddpm", "karras", 0.35, 5, false, false, "", 0.3, 1, false, 20, false, false],
+      "outputs": [{ "name": "image", "type": "IMAGE", "links": [13] }]
+    },
+    {
+      "id": 11,
+      "type": "UpscaleModelLoader",
+      "pos": [2650, 720],
+      "size": [315, 100],
+      "widgets_values": ["4x-UltraSharp.pth"],
+      "outputs": [{ "name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [14] }]
+    },
+    {
+      "id": 12,
+      "type": "ImageUpscaleWithModel",
+      "pos": [2650, 940],
+      "size": [315, 100],
+      "inputs": [
+        { "name": "image", "type": "IMAGE", "link": 13 },
+        { "name": "upscale_model", "type": "UPSCALE_MODEL", "link": 14 }
+      ],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [15] }]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [3000, 820],
+      "size": [350, 500],
+      "inputs": [{ "name": "images", "type": "IMAGE", "link": 15 }],
+      "widgets_values": ["Maya_Clean"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0],
+    [2, 1, 1, 5, 0],
+    [3, 1, 2, 9, 1],
+    [4, 2, 0, 4, 0],
+    [5, 2, 1, 4, 1],
+    [6, 3, 0, 4, 2],
+    [7, 4, 0, 8, 0],
+    [8, 7, 0, 8, 3],
+    [9, 5, 0, 8, 1],
+    [10, 6, 0, 8, 2],
+    [11, 8, 0, 9, 0],
+    [12, 9, 0, 10, 0],
+    [13, 10, 0, 12, 0],
+    [14, 11, 0, 12, 1],
+    [15, 12, 0, 13, 0]
+  ],
+  "version": 0.4
+}

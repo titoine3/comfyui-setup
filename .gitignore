@@ -1,0 +1,24 @@
+﻿# Ignore virtual environment
+.venv/
+
+# Ignore Python bytecode
+__pycache__/
+
+# Ignore environment files
+.env
+
+# Ignore ComfyUI master folder
+ComfyUI-master/
+
+# Ignore models (trop lourds pour GitHub)
+models/
+
+# Ignore cache / temp
+temp/
+output/
+
+# Ignore user uploads (optionnel)
+input/
+
+# Logs
+*.log
